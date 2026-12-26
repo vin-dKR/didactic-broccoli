@@ -2,6 +2,7 @@
 
 import { Scene } from "../Scene";
 import { useFilm } from "../store";
+import { PauseNote } from "../PauseNote";
 import { VideoCard } from "../VideoCard";
 
 const ROLL: [string, string][] = [
@@ -19,7 +20,6 @@ const ROLL: [string, string][] = [
 export function Roll() {
   const set = useFilm((s) => s.set);
   const lang = useFilm((s) => s.lang);
-  const paused = useFilm((s) => !s.playing);
   return (
     <Scene
       id="roll"
@@ -53,9 +53,7 @@ export function Roll() {
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/film/stills/baap.webp" alt="A PG room in Lucknow. One roommate is giving another a very loud lecture." className="absolute inset-0 size-full object-cover" />
           <div className="absolute inset-0 bg-[linear-gradient(90deg,rgb(6_3_6/.86),rgb(6_3_6/.3)_55%,transparent)]" />
-          {/* on pause the wall behind the card goes dark, so the eye lands on the card */}
-          <div className={`absolute inset-0 bg-[radial-gradient(70%_120%_at_100%_70%,rgb(6_3_6/.9),rgb(6_3_6/.55)_55%,transparent)] transition-opacity duration-300 ${paused ? "" : "opacity-0"}`} />
-          <div className="absolute bottom-[2.6vw] left-[2.6vw] max-w-[62%] max-md:right-4 max-md:max-w-none">
+          <div className="absolute bottom-[2.6vw] left-[2.6vw] z-1 max-w-[62%] max-md:right-4 max-md:max-w-none">
             {/* first what he said, then who is about to answer */}
             <p className="text-[clamp(18px,2vw,38px)] leading-[1.2] font-medium text-sub">
               {lang === "en" ? "“Papa, I've quit engineering. I'm joining Rajeev bhai.”" : "“Papa, engineering chhod di. Rajeev bhai ke saath kaam karunga.”"}
@@ -68,14 +66,7 @@ export function Roll() {
             <p className="mt-2 text-[15px] md:hidden">41 seconds. Sharma ji ka beta is in it.</p>
           </div>
           <div className="absolute right-[2.6vw] bottom-[2.4vw] w-[clamp(150px,19vw,360px)] max-md:hidden">
-            {/* they stopped here to look, so give them a reason to press play */}
-            <div aria-hidden={!paused} className={`pointer-events-none absolute right-0 bottom-full mb-[1.1vw] w-[clamp(220px,25vw,470px)] text-right transition-[opacity,transform] duration-300 ${paused ? "" : "translate-y-3 opacity-0"}`}>
-              <p className="font-hand text-[clamp(28px,3.5vw,66px)] leading-[0.95] font-bold text-sub">You paused.<br />Papa didn&apos;t.</p>
-              <p className="mt-[.6vw] text-[clamp(15px,1.3vw,23px)] leading-[1.25] font-medium text-white">41 seconds. Sharma ji ka beta is in it.</p>
-              <svg viewBox="0 0 44 40" className="restless mt-[.5vw] mr-[clamp(58px,8vw,150px)] ml-auto w-[clamp(24px,2.6vw,46px)] animate-[point_1.1s_ease-in-out_infinite]" fill="none" stroke="var(--color-sub)" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-                <path d="M22 4v31M8 22l14 14 14-14" />
-              </svg>
-            </div>
+            <PauseNote way="down" a="You paused." b="Papa didn't." more="41 seconds. Sharma ji ka beta is in it." clip="baap" />
             <VideoCard clip="baap" className="w-full" />
           </div>
         </div>

@@ -3,6 +3,7 @@
 import { useRef, useState } from "react";
 import { ease, lerp, span } from "../frames";
 import { Scene } from "../Scene";
+import { PauseNote } from "../PauseNote";
 import { VideoCard } from "../VideoCard";
 
 /** The 2018 team photo in the dark. The cursor is the torch, and without one it finds him by itself. */
@@ -84,6 +85,7 @@ export function FindMe() {
         </div>
         <p data-stamp className="font-type absolute top-[2.2vw] right-[3vw] text-[clamp(16px,1.9vw,34px)] font-bold text-[#ff9a3d] [text-shadow:0_0_14px_rgb(255_120_30/.6)]">24 9 &apos;18</p>
         <div data-sir className="absolute right-[2.6vw] bottom-[2.4vw] w-[clamp(150px,17vw,320px)] max-md:hidden">
+          <PauseNote way="down" a="Our first edit." b="Please don't laugh." more="38 seconds from 2018." clip="team" />
           <VideoCard clip="team" label="The channel we built, 2018" />
         </div>
 

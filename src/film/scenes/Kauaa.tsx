@@ -6,6 +6,7 @@ import { BIG_REELS, KAUAA, SMALL_REELS } from "@/content/audit";
 import { ease, lerp, span } from "../frames";
 import { Scene } from "../Scene";
 import { sound } from "../sound";
+import { PauseNote } from "../PauseNote";
 import { LinkCard } from "../VideoCard";
 
 const TOP = BIG_REELS[3].views;
@@ -46,7 +47,8 @@ export function Kauaa() {
           .fromTo(q("[data-four]"), { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.012 }, 0.578)
           .fromTo(q("[data-col]"), { scaleY: 0 }, { scaleY: 1, duration: 0.03, stagger: 0.02, ease: "back.out(1.4)" }, 0.585)
           .fromTo(q("[data-tag]"), { opacity: 0 }, { opacity: 1, duration: 0.015, stagger: 0.02 }, 0.605)
-          .fromTo(q("[data-cards] > *"), { autoAlpha: 0, x: 90 }, { autoAlpha: 1, x: 0, duration: 0.025, stagger: 0.015, ease: "power3.out" }, 0.67)
+          .fromTo(q("[data-cards] > [data-card]"), { autoAlpha: 0, x: 90 }, { autoAlpha: 1, x: 0, duration: 0.025, stagger: 0.015, ease: "power3.out" }, 0.67)
+          .fromTo(q("[data-note]"), { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.01 }, 0.69)
           .set(q("[data-sleep]"), { autoAlpha: 1 }, 0.803)
           .to(q("[data-sleep] [data-crow-head]"), { rotate: 26, duration: 0.05, ease: "power1.inOut" }, 0.82)
           .fromTo(q("[data-z]"), { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.02, stagger: 0.022 }, 0.855);
@@ -143,6 +145,7 @@ export function Kauaa() {
             ))}
           </div>
           <div data-cards className="absolute top-1/2 right-[2.6vw] flex w-[clamp(150px,18vw,340px)] -translate-y-1/2 flex-col gap-[1.3vw] max-md:hidden">
+            <PauseNote way="right" className="top-[max(-1.3vw,56px_-_(var(--fh)_-_100%)/2)]" a="1.54 crore views." b="Try to scroll past." more="It opens on Instagram." href={BIG_REELS[3].url} />
             <LinkCard href={BIG_REELS[3].url} label="Open the 1.54 crore reel">
               <span className="absolute inset-0 grid place-items-center bg-[#a9c97a]"><Crow className="w-[52%] fill-[#0c0c10] text-[#0c0c10]" /></span>
               <span className="absolute right-1.5 bottom-1.5 rounded-[4px] bg-black/85 px-1.5 text-[clamp(12px,.95vw,16px)] leading-[1.5] font-semibold">15.4M</span>

@@ -7,6 +7,7 @@ import type { Mark } from "../engine";
 import { strip } from "../frames";
 import { Scene } from "../Scene";
 import { sound } from "../sound";
+import { PauseNote } from "../PauseNote";
 import { useFilm } from "../store";
 import { LinkCard, VideoCard } from "../VideoCard";
 
@@ -24,6 +25,8 @@ type TakeProps = {
   buttons?: [ClipKey, string][];
   cards?: ReactNode;
   cardsClass?: string;
+  /** what the cards say when the film is paused */
+  note?: ReactNode;
   marks?: Mark[];
   onProgress?: (p: number, live: boolean) => void;
 };
@@ -32,7 +35,7 @@ type TakeProps = {
 const TWO = "w-[clamp(150px,18.5vw,350px)]";
 const THREE = "w-[clamp(120px,min(15.5vw,(var(--fh)_-_2.6vw_-_24px)_*_.59_-_55px),300px)]";
 
-function Take({ id, year, a, b, late, img, pos, bg, buttons, cards, cardsClass = TWO, marks = [], onProgress }: TakeProps) {
+function Take({ id, year, a, b, late, img, pos, bg, buttons, cards, cardsClass = TWO, note, marks = [], onProgress }: TakeProps) {
   const set = useFilm((s) => s.set);
   const pic = useRef<HTMLImageElement>(null);
   return (
@@ -47,7 +50,8 @@ function Take({ id, year, a, b, late, img, pos, bg, buttons, cards, cardsClass =
         tl.fromTo(q("[data-a]"), { opacity: 0, x: -36 }, { opacity: 1, x: 0, duration: 0.04, ease: "power2.out" }, 0.01)
           .fromTo(q("[data-b]"), { opacity: 0, x: -36 }, { opacity: 1, x: 0, duration: 0.035, ease: "power2.out" }, late)
           .fromTo(q("[data-buttons]"), { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.04 }, late + 0.03)
-          .fromTo(q("[data-cards] > *"), { autoAlpha: 0, x: 110 }, { autoAlpha: 1, x: 0, duration: 0.05, stagger: 0.03, ease: "power3.out" }, late + 0.03);
+          .fromTo(q("[data-cards] > [data-card]"), { autoAlpha: 0, x: 110 }, { autoAlpha: 1, x: 0, duration: 0.05, stagger: 0.03, ease: "power3.out" }, late + 0.03)
+          .fromTo(q("[data-note]"), { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.02 }, late + 0.06);
       }}
     >
       <div className="frame max-md:[--fh:58svh] max-md:[--ft:11svh]">
@@ -58,7 +62,8 @@ function Take({ id, year, a, b, late, img, pos, bg, buttons, cards, cardsClass =
           bg
         )}
         <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(90deg,rgb(6_3_6/.84),rgb(6_3_6/.36)_44%,transparent_66%)]" />
-        <div className="absolute inset-y-0 left-0 flex w-[62%] flex-col justify-between p-[2.6vw] max-md:w-full max-md:p-4">
+        {/* above the pause note's shadow, and out of the way of its clicks */}
+        <div className="pointer-events-none absolute inset-y-0 left-0 z-1 flex w-[62%] flex-col justify-between p-[2.6vw] max-md:w-full max-md:p-4 [&_button]:pointer-events-auto">
           <p className="text-[clamp(15px,1.45vw,25px)] font-semibold text-white/90">{year}</p>
           <div>
             <p data-a className="text-[clamp(30px,5.5vw,104px)] leading-[0.94] font-bold tight text-white">{a}</p>
@@ -75,7 +80,7 @@ function Take({ id, year, a, b, late, img, pos, bg, buttons, cards, cardsClass =
             )}
           </div>
         </div>
-        {cards && <div data-cards className={`absolute top-1/2 right-[2.6vw] flex -translate-y-1/2 flex-col gap-[1.3vw] max-md:hidden ${cardsClass}`}>{cards}</div>}
+        {(cards || note) && <div data-cards className={`absolute top-1/2 right-[2.6vw] flex -translate-y-1/2 flex-col gap-[1.3vw] max-md:hidden ${cardsClass}`}>{note}{cards}</div>}
       </div>
     </Scene>
   );
@@ -87,23 +92,28 @@ export function Takes() {
       <Take
         id="take_code" year="2023" a="I learned to code." b="I filmed it." late={0.5} img="redroom" pos="50% 38%"
         buttons={[["consistency", "Play the best bit"]]} cards={<VideoCard clip="consistency" />}
+        note={<PauseNote way="down" a="I took a short break." b="Five months." more="Watch the second it happens." clip="consistency" />}
         marks={[[0.12, "key", 0.6], [0.15, "key", 0.6, 1.1], [0.18, "key", 0.6, 0.95], [0.54, "drop", 0.9]]}
       />
       <Take
         id="take_app" year="2024" a="I built an app." b="I filmed it. For 20 minutes." late={0.22} img="powercut" pos="50% 30%"
         buttons={[["quit", "Play the power cut"], ["cinema", "Play the cinematic shots"], ["octopus", "Play the opening"]]} cardsClass={THREE}
         cards={<><VideoCard clip="quit" label="The power cut" /><VideoCard clip="cinema" label="Cinematic shots" /><VideoCard clip="octopus" label="The opening" /></>}
+        note={<PauseNote way="right" className="top-[17%]" a="The power went." b="The camera stayed on." more="Did I quit? Press play." clip="quit" />}
         marks={[[0.355, "buzz", 1], [0.375, "drop", 1], [0.6, "heartbeat", 0.9], [0.9, "ding", 0.9], [0.93, "applause", 0.6]]}
       />
       <Take
         id="take_job" year="2024" a="I got into HCLTech." b="I filmed that too." late={0.3} img="filmmaker" pos="50% 26%"
         buttons={[["filmmaker", "Play the best bit"], ["ride", "Play the bike intro"], ["sky", "Play the last shot"]]} cardsClass={THREE}
         cards={<><VideoCard clip="filmmaker" label="Or a filmmaker?" /><VideoCard clip="ride" label="The bike intro" /><VideoCard clip="sky" label="The last shot" /></>}
+        note={<PauseNote way="right" className="top-1/2" a="Sound up." b="Then press this." more="“Let's go, baby.” And the beat drops." clip="ride" />}
         marks={[[0.05, "tada", 0.55], [0.86, "vine", 1.1]]}
       />
       <Take
         id="take_phone" year="2024" a="I had a phone." b="So, this." late={0.2} bg={<Prints />}
         buttons={[["sunset", "Play the village"]]}
+        cardsClass="pointer-events-none top-auto! right-[15vw]! bottom-[5%] h-[17vw] w-[25vw] translate-y-0!"
+        note={<PauseNote way="right" shade={false} className="top-[66%]" a="Two are photos." b="One is cheating." more="Press the one that moves." clip="sunset" />}
         marks={[[0.08, "shutter", 0.9], [0.2, "shutter", 0.9, 1.1], [0.34, "shutter", 0.9, 0.95]]}
       />
       <Live />
@@ -147,6 +157,7 @@ function Live() {
     <Take
       id="take_live" year="2024 to 2026" a="I worked from home." b="I live-streamed it. 101 times." late={0.3}
       marks={[[0.8, "crickets", 1.2]]}
+      note={<PauseNote way="down" a="Five people watched." b="Be the sixth." more="All 101 are on YouTube." href="https://www.youtube.com/@vinodkumarmurmu/streams" />}
       onProgress={(p, live) => {
         const n = Math.round(Math.min(1, Math.max(0, (p - 0.04) / 0.5)) * STREAMS.length);
         if (n === lit.current) return;
@@ -189,6 +200,7 @@ function SpeedTake() {
     <Take
       id="take_speed" year="2025" a="I watched IShowSpeed." b="I clipped him." late={0.16}
       buttons={[["speedFlip", "Play the 25K one"], ["speedShock", "Play the 22K one"]]}
+      note={<PauseNote way="up" a="250 subscribers." b="25,783 views." more="17 seconds. See how." clip="speedFlip" arrow="self-start ml-[18%]" />}
       cardsClass="w-[clamp(160px,19vw,360px)] flex-row! top-[8%]! translate-y-0!"
       cards={<><VideoCard clip="speedFlip" label="25K views" className="flex-1" /><VideoCard clip="speedShock" label="22K views" className="flex-1" /></>}
       marks={[[0.42, "kaching", 0.7], ...[0, 1, 2, 3, 4, 5, 6, 7].map((i): Mark => [0.5 + i * 0.012, "blip", 0.6, 0.8 - i * 0.05]), [0.665, "vine", 1.25], [0.7, "trombone", 0.8]]}
