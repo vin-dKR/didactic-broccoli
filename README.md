@@ -51,6 +51,7 @@ It asks you to log in the first time. Say yes to the defaults. Or push this fold
 | The 34 ideas in the almirah | `src/content/more-ideas.ts` |
 | Email, phone, Instagram, YouTube | `src/content/contact.ts` |
 | Which second a clip starts and stops | `src/content/clips.ts` |
+| The handwritten notes that show when the film is paused | the `PauseNote` lines in `src/film/scenes/` |
 | The numbers from YouTube and Instagram | `src/content/audit.ts` |
 | The 100 steps | `src/content/roadmap.ts` |
 | Order and length of the scenes | `src/film/scenes.ts` |

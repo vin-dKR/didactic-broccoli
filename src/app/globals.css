@@ -68,6 +68,7 @@ html:has([data-film])::-webkit-scrollbar { display: none; }
 @keyframes nudge { 50% { transform: scale(1.06); box-shadow: 0 0 0 10px rgb(178 58 44 / 0.28); } }
 @keyframes blink { 50% { opacity: 0; } }
 @keyframes point { 50% { transform: translateY(7px); } }
+@keyframes point-x { 50% { transform: translateX(7px); } }
 @keyframes grain {
   0%, 100% { transform: translate(0, 0); } 20% { transform: translate(-60px, 40px); } 40% { transform: translate(50px, -70px); }
   60% { transform: translate(-30px, -50px); } 80% { transform: translate(70px, 30px); }

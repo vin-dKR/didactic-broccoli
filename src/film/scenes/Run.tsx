@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { PauseNote } from "../PauseNote";
 import { VideoCard } from "../VideoCard";
 import { engine } from "../engine";
 import { drawFrame, ease, fit, lerp, loadFrame, loadFrames, seq, span, strip } from "../frames";
@@ -8,6 +9,12 @@ import { Scene } from "../Scene";
 
 const DOOR = seq("door", 40);
 const NOTE = seq("note", 7);
+
+/** Where the bulb hangs in the last door frame, and how big its glass is, in that picture's own 1280 x 600 pixels.
+    The light is drawn from here with the same camera as the picture, so it sits on the bulb in any window. */
+const BULB = { x: 212, y: 108, r: 80 };
+/** it tries three times before it stays on */
+const TRIES = [[0, 0.07], [0.16, 0.21], [0.32, 0.42], [0.55, 2]];
 
 /** Escape (2024), played by the scroll wheel. */
 export function Run() {
@@ -39,22 +46,23 @@ export function Run() {
       drawFrame(ctx, loadFrame(DOOR[i]), w, h, shot, y);
       if (i < DOOR.length - 1) drawFrame(ctx, loadFrame(DOOR[i + 1]), w, h, { ...shot, alpha: ease(span(f - i, 0.1, 0.9)) }, y);
 
-      // the bulb wakes up, badly
-      const on = span(p, 0.305, 0.4);
+      // the bulb wakes up, badly. It waits for the camera to stop, so the light never slides off the glass.
+      const on = span(p, 0.32, 0.4);
       if (on > 0) {
-        const flicker = on < 1 ? (Math.sin(p * 1900) > 0.1 || on > 0.72 ? 1 : 0.12) : 1;
+        const a = TRIES.some(([from, to]) => on >= from && on < to) ? 1 : 0.08;
         const s = Math.max(w / 1280, h / 600) * shot.zoom;
-        const bx = w / 2 + (0.34 - shot.cx) * 1280 * s;
-        const by = y + h / 2 + (0.335 - 0.5) * 600 * s;
-        const g = ctx.createRadialGradient(bx, by, 0, bx, by, w * 0.42);
-        const a = flicker * Math.min(1, on * 1.6);
-        g.addColorStop(0, `rgba(255,236,200,${0.95 * a})`);
-        g.addColorStop(0.045, `rgba(255,214,150,${0.6 * a})`);
-        g.addColorStop(0.3, `rgba(255,170,90,${0.2 * a})`);
-        g.addColorStop(1, "rgba(255,150,70,0)");
+        const bx = w / 2 + (BULB.x - shot.cx * 1280) * s;
+        const by = y + h / 2 + (BULB.y - 300) * s;
+        const light = (r: number, stops: [number, string, number][]) => {
+          const g = ctx.createRadialGradient(bx, by, 0, bx, by, r);
+          for (const [at, rgb, alpha] of stops) g.addColorStop(at, `rgba(${rgb},${alpha * a})`);
+          ctx.fillStyle = g;
+          ctx.fillRect(0, y, w, h);
+        };
         ctx.globalCompositeOperation = "screen";
-        ctx.fillStyle = g;
-        ctx.fillRect(0, y, w, h);
+        // the glass itself, then what it throws on the door
+        light(BULB.r * s * 1.25, [[0, "255,250,232", 1], [0.38, "255,232,176", 0.92], [0.74, "255,190,104", 0.5], [1, "255,160,80", 0]]);
+        light(w * 0.62, [[0, "255,196,120", 0.62], [0.22, "255,172,92", 0.34], [0.55, "255,150,70", 0.13], [1, "255,140,60", 0]]);
         ctx.globalCompositeOperation = "source-over";
       }
       const fadeIn = 1 - span(p, 0, 0.03);
@@ -93,7 +101,7 @@ export function Run() {
       build={(tl, q) => tl.fromTo(q("[data-escape]"), { autoAlpha: 0, x: 60 }, { autoAlpha: 1, x: 0, duration: 0.02, ease: "power2.out" }, 0.31).to(q("[data-escape]"), { autoAlpha: 0, duration: 0.01 }, 0.445)}
       onProgress={(p, _live, bar) => draw(p, bar)}
       marks={[
-        [0.01, "crickets", 0.8], [0.045, "boom", 0.9], [0.2, "creak", 0.7], [0.305, "buzz", 0.9], [0.4, "torch", 0.8], [0.43, "vine", 0.8],
+        [0.01, "crickets", 0.8], [0.045, "boom", 0.9], [0.2, "creak", 0.7], [0.32, "buzz", 0.9], [0.364, "torch", 0.8], [0.43, "vine", 0.8],
         [0.455, "whoosh", 0.35], [0.53, "paper", 0.9], [0.61, "heartbeat", 1], [0.68, "paper", 1], [0.74, "heartbeat", 1], [0.8, "riser", 0.55], [0.885, "boom", 1.1],
       ]}
     >
@@ -102,7 +110,10 @@ export function Run() {
       </div>
       {/* the whole film is one click away while the narrator makes fun of its views */}
       <div data-escape className="frame pointer-events-none">
-        <VideoCard clip="escape" label="Escape, the whole film" className="pointer-events-auto absolute! right-[2.6vw] bottom-[2.4vw] w-[clamp(150px,18vw,340px)] max-md:hidden" />
+        <div className="absolute right-[2.6vw] bottom-[2.4vw] w-[clamp(150px,18vw,340px)] max-md:hidden">
+          <PauseNote way="down" a="28 views so far." b="Be number 29." more="The whole film is 57 seconds." clip="escape" />
+          <VideoCard clip="escape" label="Escape, the whole film" className="pointer-events-auto w-full" />
+        </div>
       </div>
     </Scene>
   );
