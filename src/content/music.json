@@ -1,0 +1,20 @@
+{
+ "thriller": [7.57, 54.65],
+ "dusk": [9.31302, 57.98],
+ "hustle": [1.659, 119.21],
+ "interval": [0.25, 7.86905],
+ "story": [6.96102, 109.82],
+ "office": [1.02401, 56.58],
+ "play": [3.4, 59.4],
+ "heart": [10.43, 112.43],
+ "night": [0.25, 20.25],
+ "real": {
+  "thriller": true,
+  "dusk": true,
+  "hustle": true,
+  "story": true,
+  "office": true,
+  "play": true,
+  "heart": true
+ }
+}

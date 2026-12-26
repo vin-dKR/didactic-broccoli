@@ -1,0 +1,107 @@
+@import "tailwindcss";
+
+@theme inline {
+  /* sampled from Vinod's own footage: the red door, the pink sky, the bulb */
+  --color-ink: #0b0708;
+  --color-bone: #f4ede5;
+  --color-door: #b23a2c;
+  --color-rose: #dc5a6c;
+  --color-plum: #6d4674;
+  --color-bulb: #ffd79a;
+  --color-sub: #ffe27a;
+
+  /* the government office */
+  --color-buff: #cba66b;
+  --color-sheet: #dbe9d4;
+  --color-wall: #ece2cb;
+  --color-wall-low: #5f8f7e;
+  --color-stamp: #43399b;
+  --color-yes: #1c7a4b;
+  --color-no: #c4281c;
+
+  --font-sans: var(--f-anek), var(--f-anek-dev), system-ui, sans-serif;
+  --font-dev: var(--f-anek-dev), var(--f-anek), sans-serif;
+  --font-tall: var(--f-tall), "Arial Narrow", sans-serif;
+  --font-type: var(--f-type), "Courier New", monospace;
+  --font-hand: var(--f-hand), cursive;
+}
+
+:root {
+  /* the 2.39:1 picture, and the black bars left over */
+  --fh: min(41.84vw, calc(100svh - 168px));
+  --ft: calc((100svh - var(--fh)) * 0.4);
+  --fb: calc(100svh - var(--fh) - var(--ft));
+}
+
+html { background: #000; color-scheme: dark; }
+* { scrollbar-width: thin; scrollbar-color: rgb(255 255 255 / 0.28) transparent; }
+body { background: #000; color: var(--color-bone); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+/* the player bar is the scrollbar */
+html:has([data-film]) { scrollbar-width: none; }
+html:has([data-film])::-webkit-scrollbar { display: none; }
+
+::selection { background: var(--color-sub); color: #000; }
+:focus-visible { outline: 3px solid var(--color-sub); outline-offset: 3px; }
+
+@utility frame {
+  position: absolute; left: 0; right: 0; top: var(--ft); height: var(--fh); overflow: hidden;
+}
+@utility wide { font-stretch: 125%; }
+@utility tight { font-stretch: 75%; }
+
+/* white word, black edge: the label from Rajeev's thumbnails */
+.thumb-word {
+  font-weight: 800; font-stretch: 125%; line-height: 1; color: #fff; letter-spacing: -0.02em;
+  -webkit-text-stroke: 0.14em #000; paint-order: stroke fill;
+}
+
+/* Film grain on its own layer. It only slides, so the picture under it is never repainted. */
+.grain {
+  position: fixed; inset: -80px; z-index: 10; pointer-events: none; opacity: 0.055; will-change: transform;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1.1 -.15'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+@media (prefers-reduced-motion: no-preference) {
+  .grain { animation: grain 0.7s steps(5) infinite; }
+}
+/* the one button the whole film has been waiting for */
+.nudge { animation: nudge 1.5s ease-in-out infinite; }
+@keyframes nudge { 50% { transform: scale(1.06); box-shadow: 0 0 0 10px rgb(178 58 44 / 0.28); } }
+@keyframes blink { 50% { opacity: 0; } }
+@keyframes point { 50% { transform: translateY(7px); } }
+@keyframes grain {
+  0%, 100% { transform: translate(0, 0); } 20% { transform: translate(-60px, 40px); } 40% { transform: translate(50px, -70px); }
+  60% { transform: translate(-30px, -50px); } 80% { transform: translate(70px, 30px); }
+}
+
+/* a storyboard shot: it cuts in, then the camera creeps forward */
+.shot { animation: shot 0.28s cubic-bezier(.2, .8, .3, 1); }
+.drift { animation: drift 11s linear forwards; will-change: transform; }
+@keyframes shot { from { transform: translateX(5%); opacity: 0; } }
+@keyframes drift { to { transform: scale(1.07); } }
+
+/* thin pink cinema ticket paper */
+.ticket-paper {
+  background-color: #f1b7a3;
+  background-image:
+    repeating-linear-gradient(92deg, rgb(150 40 30 / 0.05) 0 1px, transparent 1px 4px),
+    radial-gradient(120% 90% at 20% 0%, rgb(255 255 255 / 0.35), transparent 60%);
+}
+.paper {
+  background-color: #f7f4ee;
+  background-image:
+    linear-gradient(115deg, transparent 48.6%, rgb(0 0 0 / 0.045) 49.4%, transparent 50.6%),
+    linear-gradient(8deg, transparent 58.8%, rgb(0 0 0 / 0.04) 59.6%, transparent 60.8%),
+    linear-gradient(200deg, rgb(0 0 0 / 0.06), transparent 40%);
+}
+.sheet-lines { background-image: repeating-linear-gradient(transparent 0 31px, rgb(40 90 60 / 0.16) 31px 32px); }
+
+/* ink that didn't quite land everywhere */
+.stamp-ink {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='160'%3E%3Cfilter id='s'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.09' numOctaves='3' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -5 3.55'/%3E%3C/filter%3E%3Crect width='300' height='160' filter='url(%23s)'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='160'%3E%3Cfilter id='s'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.09' numOctaves='3' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -5 3.55'/%3E%3C/filter%3E%3Crect width='300' height='160' filter='url(%23s)'/%3E%3C/svg%3E");
+}
+
+/* The film itself only moves because someone pressed play. What stops here is movement nobody asked for. */
+@media (prefers-reduced-motion: reduce) {
+  .grain, .restless { animation: none !important; }
+}
