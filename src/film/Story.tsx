@@ -89,6 +89,10 @@ export function Story({ idea, onClose }: { idea: Idea; onClose: () => void }) {
     };
   }, [idea, tell]);
 
+  const leave = () => {
+    sound.silence();
+    onClose();
+  };
   const mark = (v: "yes" | "no") => {
     sound.unlock();
     sound.fx("stamp", 1);
@@ -98,8 +102,10 @@ export function Story({ idea, onClose }: { idea: Idea; onClose: () => void }) {
   return (
     <dialog
       ref={ref}
-      onClose={onClose}
-      onClick={(e) => e.target === ref.current && onClose()}
+      // quiet on the key press itself, not a few frames later when the box is gone
+      onCancel={() => sound.silence()}
+      onClose={leave}
+      onClick={(e) => e.target === ref.current && leave()}
       onKeyDown={(e) => {
         if (e.key === " " && !(e.target as Element).closest("button:focus-visible")) {
           e.preventDefault();
@@ -139,7 +145,7 @@ export function Story({ idea, onClose }: { idea: Idea; onClose: () => void }) {
         <aside className="sheet-lines flex min-h-0 flex-col gap-4 overflow-y-auto bg-sheet p-[clamp(16px,1.6vw,26px)] text-ink">
           <div className="flex items-start justify-between gap-4">
             <h2 className="text-[clamp(22px,2vw,33px)] leading-[1.04] font-extrabold tight text-balance">{idea.title}</h2>
-            <button onClick={onClose} className="shrink-0 rounded border-2 border-ink px-3 py-1.5 text-[16px] font-semibold hover:bg-ink hover:text-white">Close</button>
+            <button onClick={leave} className="shrink-0 rounded border-2 border-ink px-3 py-1.5 text-[16px] font-semibold hover:bg-ink hover:text-white">Close</button>
           </div>
           <ol className="grid gap-1.5">
             {idea.beats.map((_, i) => (
