@@ -5,6 +5,20 @@ import { engine } from "../engine";
 import { WayLink, useWays } from "../Reach";
 import { Scene } from "../Scene";
 
+/** The wire, in tenths of a vw: its left end, how far the middle is pulled down, its right end. */
+const WIRE = { left: 60, sag: 92, right: 52 };
+const wire = (sag = WIRE.sag) => `M0 ${WIRE.left}Q500 ${sag} 1000 ${WIRE.right}`;
+/** how low the wire hangs at x (0 to 1), in vw */
+const wireAt = (x: number, sag = WIRE.sag) => ((1 - x) ** 2 * WIRE.left + 2 * (1 - x) * x * sag + x * x * WIRE.right) / 10;
+
+/** The bird, in vw. Its feet are 138 units below the top of a drawing that is 196 wide, and they belong on the wire. */
+const BIRD = { left: 30, wide: 12.5 };
+const PERCH = (BIRD.left + BIRD.wide / 2) / 100;
+const LIFT = wireAt(PERCH) - (138 / 196) * BIRD.wide;
+/** landing pulls the wire down, and the bird goes with it */
+const LANDING = 104;
+const DIP = wireAt(PERCH, LANDING) - wireAt(PERCH);
+
 /** You waited till the end. Good. The contacts stay on screen after everything else is over. */
 export function Post() {
   const ways = useWays();
@@ -12,12 +26,14 @@ export function Post() {
     <Scene
       id="post"
       className="bg-black"
-      marks={[[0.03, "crickets", 0.9], [0.17, "swish", 0.5], [0.35, "thud", 0.7], [0.4, "caw", 1], [0.54, "scratch", 0.7], [0.59, "boom", 1], [0.96, "caw", 0.8]]}
+      marks={[[0.03, "crickets", 0.9], [0.17, "swish", 0.5], [0.36, "thud", 0.7], [0.4, "caw", 1], [0.54, "scratch", 0.7], [0.59, "boom", 1], [0.96, "caw", 0.8]]}
       build={(tl, q) => {
         tl.fromTo(q("[data-night]"), { opacity: 0 }, { opacity: 1, duration: 0.14 }, 0.02)
           .fromTo(q("[data-bird]"), { x: "46vw", y: "-16vw", rotate: -16 }, { x: 0, y: 0, rotate: 0, duration: 0.2, ease: "power2.out" }, 0.16)
-          .to(q("[data-wire]"), { attr: { d: "M0 60Q500 104 1000 52" }, duration: 0.02 }, 0.35)
-          .to(q("[data-wire]"), { attr: { d: "M0 60Q500 92 1000 52" }, duration: 0.05, ease: "elastic.out(1,.4)" }, 0.37)
+          .to(q("[data-wire]"), { attr: { d: wire(LANDING) }, duration: 0.02 }, 0.36)
+          .to(q("[data-bird]"), { y: `${DIP}vw`, duration: 0.02 }, 0.36)
+          .to(q("[data-wire]"), { attr: { d: wire() }, duration: 0.05, ease: "elastic.out(1,.4)" }, 0.38)
+          .to(q("[data-bird]"), { y: 0, duration: 0.05, ease: "elastic.out(1,.4)" }, 0.38)
           .to(q("[data-bird]"), { scaleX: -1, duration: 0.012 }, 0.47)
           .to(q("[data-crow-head]"), { rotate: 17, duration: 0.04, ease: "power2.out" }, 0.53)
           .fromTo(q("[data-return]"), { opacity: 0 }, { opacity: 1, duration: 0.05 }, 0.585)
@@ -32,10 +48,10 @@ export function Post() {
             <path d="M88 418V150h12v268zM60 176h68v8H60z" fill="#070914" />
           </svg>
           <svg viewBox="0 0 1000 120" preserveAspectRatio="none" className="absolute inset-x-0 top-[45%] h-[12vw] w-full overflow-visible" aria-hidden>
-            <path data-wire d="M0 60Q500 92 1000 52" fill="none" stroke="#05060d" strokeWidth="3.500" vectorEffect="non-scaling-stroke" />
+            <path data-wire d={wire()} fill="none" stroke="#05060d" strokeWidth="3.500" vectorEffect="non-scaling-stroke" />
           </svg>
-          <div data-bird className="absolute top-[calc(45%-.55vw)] left-[30%] w-[12.5vw]">
-            <Crow className="w-full fill-[#05060d] text-[#05060d]" />
+          <div data-bird className="absolute" style={{ left: `${BIRD.left}%`, top: `calc(45% + ${LIFT.toFixed(3)}vw)`, width: `${BIRD.wide}vw` }}>
+            <Crow perched className="w-full fill-[#05060d] text-[#05060d]" />
           </div>
         </div>
         <div data-return className="absolute right-[5vw] bottom-[8.4vw] text-right max-md:top-[8%] max-md:bottom-auto">
