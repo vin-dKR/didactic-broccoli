@@ -62,9 +62,14 @@ export type Look = {
   mood?: "smile" | "flat" | "open" | "laugh" | "angry";
   look?: [number, number];
   tilt?: number;
-  hair?: "short" | "curls" | "bun" | "tails" | "bald";
+  hair?: "short" | "curls" | "bun" | "tails" | "bald" | "long" | "shaved";
   grey?: boolean;
+  /** hair that is neither black nor grey */
+  dye?: string;
+  beard?: string;
   skin?: number;
+  /** a skin that is not in the list, for visitors from far away */
+  tone?: string;
   tache?: boolean;
   specs?: boolean;
   shades?: boolean;
@@ -85,7 +90,7 @@ export const YOU = { hair: "curls", top: [GERU, DUDHI] } as const;
 
 export function Person(p: Look) {
   const { s = 1, edge = KAALI, fit = "shirt", top = [DUDHI, KAALI], low = KAALI, arms = "down", mood = "smile", look = [0, 0], hair = "short", skin = 0 } = p;
-  const tone = SKIN[skin], hc = p.grey ? DUDHI : KAALI, he = p.grey ? KAALI : edge;
+  const tone = p.tone ?? SKIN[skin], hc = p.dye ?? (p.grey ? DUDHI : KAALI), he = p.grey ? KAALI : edge;
   const limb = (d: string, w = 7.6) => <g key={d}><path d={d} stroke={edge} strokeWidth={w + 3.8} fill="none" strokeLinecap="round" strokeLinejoin="round" /><path d={d} stroke={tone} strokeWidth={w} fill="none" strokeLinecap="round" strokeLinejoin="round" /></g>;
   const both = ARMS[arms].map((d) => limb(d));
   const body = fit === "saree" ? "M-15 -77Q0 -83 15 -77L23 -63L17 -54L28 -4Q0 3 -28 -4L-17 -54L-23 -63Z" : fit === "kurta" ? "M-15 -77Q0 -83 15 -77L23 -63L17 -56L23 -21Q0 -15 -23 -21L-17 -56L-23 -63Z" : "M-15 -77Q0 -83 15 -77L23 -63L17 -57L19 -38Q0 -33 -19 -38L-17 -57L-23 -63Z";
@@ -106,6 +111,7 @@ export function Person(p: Look) {
         <g transform={`rotate(${p.tilt ?? 0} 0 -82)`}>
           <path d="M-5 -86V-77Q0 -73 5 -77V-86Z" fill={tone} />
           {hair === "tails" && <><ellipse cx="-20" cy="-93" rx="6" ry="10" transform="rotate(24 -20 -93)" fill={hc} stroke={he} strokeWidth="1.800" /><ellipse cx="20" cy="-93" rx="6" ry="10" transform="rotate(-24 20 -93)" fill={hc} stroke={he} strokeWidth="1.800" /></>}
+          {hair === "long" && <path d="M-19 -76Q-25 -115 0 -114.500Q25 -115 19 -76Q14 -70 9 -76V-92H-9V-76Q-14 -70 -19 -76Z" fill={hc} stroke={he} strokeWidth="2" strokeLinejoin="round" />}
           {hair === "bun" && <circle cx="0" cy="-113" r="7" fill={hc} stroke={he} strokeWidth="2" />}
           <path d="M-15 -96q-4 -1 -3.500 3t4 4M15 -96q4 -1 3.500 3t-4 4" fill={tone} stroke={edge} strokeWidth="2" />
           <circle cx="0" cy="-95" r="15" fill={tone} stroke={edge} strokeWidth="2.600" />
@@ -113,8 +119,9 @@ export function Person(p: Look) {
             <path d="M-14.600 -91Q-17 -112 0 -111Q17 -112 14.600 -91Q8 -82 0 -82T-14.600 -91Z" fill={hc} stroke={he} strokeWidth="2" />
           ) : (
             <>
-              {hair === "bald" ? <path d="M-15 -92q-4 -7 1 -12q2 6 1 11zM15 -92q4 -7 -1 -12q-2 6 -1 11z" fill={hc} stroke={he} strokeWidth="1.600" /> : <path d={hair === "bun" || hair === "tails" ? "M-16 -92Q-17 -113 0 -112.500Q17 -113 16 -92Q12 -104 0 -107Q-12 -104 -16 -92Z" : "M-15 -95Q-16 -112 0 -111.500Q16 -112 15 -95Q9 -104 0 -104T-15 -95Z"} fill={hc} stroke={he} strokeWidth="2" strokeLinejoin="round" />}
+              {hair === "shaved" ? <path d="M-13.500 -101Q0 -106 13.500 -101" fill="none" stroke={KAALI} strokeWidth="1.300" strokeDasharray="1.500 2.500" /> : hair === "bald" ? <path d="M-15 -92q-4 -7 1 -12q2 6 1 11zM15 -92q4 -7 -1 -12q-2 6 -1 11z" fill={hc} stroke={he} strokeWidth="1.600" /> : <path d={hair === "bun" || hair === "tails" ? "M-16 -92Q-17 -113 0 -112.500Q17 -113 16 -92Q12 -104 0 -107Q-12 -104 -16 -92Z" : "M-15 -95Q-16 -112 0 -111.500Q16 -112 15 -95Q9 -104 0 -104T-15 -95Z"} fill={hc} stroke={he} strokeWidth="2" strokeLinejoin="round" />}
               {p.grey && <path d="M-12.500 -90l3 1M12.500 -90l-3 1M-12 -87l3 -.5M12 -87l-3 -.5" stroke={KAALI} strokeWidth="1.200" strokeLinecap="round" />}
+              {p.beard && <path d="M-14.500 -92Q-14 -79.500 0 -79.500T14.500 -92Q11 -86.500 6 -88.500Q0 -90.500 -6 -88.500Q-11 -86.500 -14.500 -92Z" fill={p.beard} stroke={KAALI} strokeWidth="1.500" strokeLinejoin="round" />}
               {[-6, 6].map((e) => <g key={e}><path d={`M${e - 4.800} -94q4.800 -5.600 9.600 0q-4.800 4.600 -9.600 0z`} fill="#fff" stroke={KAALI} strokeWidth="1.300" /><circle cx={e + look[0]} cy={-94.300 + look[1]} r="2.200" fill={KAALI} /></g>)}
               {mood === "angry" && <path d="M-12 -102.500L-2.500 -98M12 -102.500L2.500 -98" stroke={KAALI} strokeWidth="2.800" strokeLinecap="round" />}
               {mood === "open" && <path d="M-10.500 -102q4 -3 8 -.5M10.500 -102q-4 -3 -8 -.5" stroke={KAALI} strokeWidth="1.800" fill="none" strokeLinecap="round" />}
