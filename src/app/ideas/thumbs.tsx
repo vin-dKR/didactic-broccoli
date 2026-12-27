@@ -44,8 +44,48 @@ const crowd: Look[] = [
   { x: 446, y: 224, fit: "saree", hair: "bun", top: [NEEL, PEELI], arms: "up", mood: "laugh", skin: 2 },
 ];
 
-/** the twelve thumbnails, 480 by 270, in the same order as the ideas */
+/** one thumbnail for each big idea, 480 by 270 */
 export const THUMBS: Record<string, ReactNode> = {
+  egg: (
+    <g><Bg c={NEEL} /><Rings x={250} y={120} c={[NEEL, "#3b4d78"]} s={24} />
+      <path d="M0 196Q120 180 250 192T480 186V270H0Z" fill={HARA} stroke={KAALI} strokeWidth="3" /><path d="M0 222Q130 208 250 218T480 212M0 250Q130 236 250 246T480 240" stroke="#4c6b39" strokeWidth="6" fill="none" />
+      {([
+        { x: 28, y: 226, s: 0.82, top: [GERU, DUDHI], arms: "up", mood: "open", skin: 1 }, { x: 72, y: 220, s: 0.8, fit: "saree", hair: "bun", top: [PEELI, GERU], arms: "hold", mood: "open", skin: 2 },
+        { x: 332, y: 218, s: 0.8, top: [DUDHI, KAALI], arms: "raise", mood: "open", tache: true, skin: 1 }, { x: 456, y: 222, s: 0.82, fit: "saree", hair: "bun", grey: true, top: [DUDHI, HARA], arms: "hold", mood: "open", skin: 0 },
+      ] as Look[]).map((p) => <P key={p.x} {...p} />)}
+      <g transform="translate(234 0)">
+        <Shape d="M0 14C48 14 78 96 76 150C74 204 42 232 0 232S-74 204 -76 150C-78 96 -48 14 0 14Z" c={["#fff6e2", "#e6d3ae"]} s={10} w={150} />
+        {[[-38, 96, 9, 12, 20], [22, 60, 7, 9, -10], [-22, 178, 12, 8, 8], [40, 190, 8, 6, 0], [-52, 146, 6, 8, 0], [4, 206, 7, 5, 0]].map(([a, b, rx, ry, r]) => <ellipse key={`${a}${b}`} cx={a} cy={b} rx={rx} ry={ry} transform={`rotate(${r} ${a} ${b})`} fill={GERU} />)}
+        <path d="M30 40L14 72L36 88L12 116L34 132L22 152" stroke={KAALI} strokeWidth="9" fill="none" strokeLinejoin="round" strokeLinecap="round" /><path d="M30 40L14 72L36 88L12 116L34 132L22 152" stroke={PEELI} strokeWidth="3.600" fill="none" strokeLinejoin="round" strokeLinecap="round" /><path d="M36 88L56 82M12 116L-6 112M34 132L50 140" stroke={KAALI} strokeWidth="4" strokeLinecap="round" />
+      </g>
+      <P x={112} y={256} s={1.26} hair="bun" bindi top={[PEELI, KAALI]} low={NEEL} arms="point" mood="open" look={[2, 0]} skin={0}><path d="M50 -75L64 -78" stroke={KAALI} strokeWidth="10" strokeLinecap="round" /><circle cx="69" cy="-79" r="8.500" fill={GERU} stroke={KAALI} strokeWidth="2.400" /></P>
+      <P x={48} y={260} s={1.24} tache top={["#3d4657", KAALI]} arms="hold" mood="flat" look={[2, 0]} skin={1}><g transform="translate(16 -98)"><path d="M-14 -13H18V11H-14Z" fill={KAALI} stroke={DUDHI} strokeWidth="2" /><path d="M18 -8L30 -13V11L18 6Z" fill="#7c8896" stroke={KAALI} strokeWidth="2" /><circle cx="-6" cy="-18" r="6" fill={KAALI} stroke={DUDHI} strokeWidth="1.800" /><circle cx="8" cy="-18" r="6" fill={KAALI} stroke={DUDHI} strokeWidth="1.800" /></g></P>
+      <P x={376} y={258} s={1.34} flip fit="kurta" grey specs hair="bald" top={["#fff", "#c9d3dc"]} arms="point" mood="open" look={[2, 0]} skin={2}><path d="M52 -76L63 -84" stroke={KAALI} strokeWidth="7" strokeLinecap="round" /><circle cx="74" cy="-93" r="14" fill="#cfe6ee" fillOpacity=".75" stroke={KAALI} strokeWidth="5" /></P>
+      <P x={434} y={262} s={1.28} flip fit="kurta" specs hair="short" top={["#fff", "#c9d3dc"]} arms="hold" mood="flat" look={[2, 0]} skin={1}><g transform="translate(0 -52) rotate(5)"><rect x="-15" y="-15" width="30" height="34" rx="2" fill="#fff" stroke={KAALI} strokeWidth="2.400" /><circle cy="0" r="6.500" fill="none" stroke={KAALI} strokeWidth="2" /><path d="M-8 12H8" stroke={KAALI} strokeWidth="2" /></g></P>
+      <P x={206} y={352} s={1.28} {...YOU} mood="smile" look={[1, -1]} /><g fill={KAALI} stroke={DUDHI} strokeWidth="1.600"><rect x="190" y="225" width="14" height="13" rx="4" /><rect x="208" y="225" width="14" height="13" rx="4" /><path d="M204 230h4" strokeWidth="3" /></g>
+      <path d="M142 272Q138 246 158 246Q164 232 180 241Q190 232 204 242Q220 232 230 243Q246 234 252 248Q270 248 266 272Z" fill="#3f5c2f" stroke={KAALI} strokeWidth="3" strokeLinejoin="round" /><path d="M164 258l7 -7M190 260l6 -8M216 258l7 -7M242 260l6 -7" stroke="#6f9a52" strokeWidth="3" strokeLinecap="round" />
+      <Me x={140} y={205} to="M174 208Q184 210 187 217M177 215L189 220L193 208" size={25} />
+    </g>
+  ),
+  alien: (
+    <g><Bg c={DUDHI} /><Rings x={232} y={110} c={[DUDHI, "#ecdcc0"]} />
+      <path d="M0 222H480V270H0Z" fill="#8d8578" stroke={KAALI} strokeWidth="3" /><path d="M8 250h60M104 250h60M330 250h60M426 250h54" stroke={DUDHI} strokeWidth="5" />
+      <g stroke={KAALI} strokeLinejoin="round" strokeWidth="3.400" transform="translate(4 4)"><path d="M-8 92Q-6 66 22 66H100Q124 66 131 90L144 158H-8Z" fill={PEELI} /><path d="M18 84H88V160H18Z" fill={KAALI} /></g>
+      <clipPath id="cab"><path d="M22 88H92V164H22Z" /></clipPath><g clipPath="url(#cab)"><P x={58} y={246} s={1.2} tache top={["#c9a062", KAALI]} arms="down" mood="open" look={[2, 0]} skin={1} /></g>
+      <g stroke={KAALI} strokeLinejoin="round" strokeWidth="3.400" transform="translate(4 4)"><path d="M100 86H112Q118 86 120 93L132 150H100Z" fill="#cfe6ee" /><path d="M-8 156H144L158 184V216H-8Z" fill={HARA} /><path d="M-8 178H150" stroke={PEELI} strokeWidth="7" /><circle cx="150" cy="190" r="8" fill="#fff" /><circle cx="28" cy="220" r="18" fill={KAALI} /><circle cx="28" cy="220" r="7" fill="#aab2bd" /><circle cx="126" cy="220" r="18" fill={KAALI} /><circle cx="126" cy="220" r="7" fill="#aab2bd" /></g>
+      <path d="M356 262V54H474V262" fill={GERU} stroke={KAALI} strokeWidth="4" /><path d="M372 262V76H458V262" fill="#4a1c10" stroke={KAALI} strokeWidth="3" />
+      <g transform="rotate(-3 414 62)"><rect x="350" y="44" width="128" height="38" rx="3" fill="#fff" stroke={KAALI} strokeWidth="3" /><Ink x={414} y={61} size={16}>KAMRA</Ink><Ink x={414} y={77} size={16}>KHALI HAI</Ink></g>
+      <P x={416} y={260} s={1.5} grey tache hair="bald" fit="kurta" top={["#fff", "#d5dde3"]} arms="cross" mood="flat" look={[-2, -1]} skin={2} />
+      <P x={240} y={258} s={1.42} tone="#86b052" top={[GERU, DUDHI]} hair="shaved" arms="down">
+        <g stroke={KAALI} strokeLinejoin="round" strokeLinecap="round"><path d="M-10 -134Q-13 -148 -23 -153M10 -134Q13 -148 23 -153" fill="none" strokeWidth="4.400" /><circle cx="-25" cy="-155" r="6" fill={PEELI} strokeWidth="2.400" /><circle cx="25" cy="-155" r="6" fill={PEELI} strokeWidth="2.400" />
+          <Shape d="M0 -76C-13 -76 -31 -94 -31 -112C-31 -130 -15 -138 0 -138S31 -130 31 -112C31 -94 13 -76 0 -76Z" c={["#86b052", "#9cc566"]} s={6} w={44} />
+          <path d="M-4 -98C-8 -110 -20 -118 -27 -114C-26 -102 -15 -94 -4 -98ZM4 -98C8 -110 20 -118 27 -114C26 -102 15 -94 4 -98Z" fill={KAALI} strokeWidth="2" /><path d="M-20 -110l4 3M20 -110l-4 3" stroke="#fff" strokeWidth="3" /><path d="M-5 -85q5 3 10 0" fill="none" strokeWidth="2.600" /></g>
+        <g stroke={KAALI} strokeWidth="2.400" strokeLinejoin="round"><path d="M12 -34H38L34 -2H16Z" fill={PEELI} /><path d="M17 -34Q25 -46 33 -34" fill="none" /><path d="M17 -34Q14 -48 20 -54Q26 -46 23 -34Z" fill={HARA} /><path d="M29 -34L38 -52" stroke="#5a2f6b" strokeWidth="7" strokeLinecap="round" /><rect x="-46" y="-31" width="34" height="27" rx="3" fill="#7a3d1c" /><path d="M-35 -31v-6h12v6M-46 -18h34" fill="none" /></g>
+      </P>
+      <Say x={283} y={92} w={112} h={31} size={17.5} tail="M368 121L403 134L384 118Z">Bachelor ho?</Say>
+      <Me x={146} y={58} to="M184 64Q196 70 198 84M188 75L199 87L207 74" size={30} />
+    </g>
+  ),
   relatives: (
     <g><Bg c={PEELI} /><Rings x={104} y={140} c={[PEELI, "#dd9a28"]} /><Foot y={236} />
       <g transform="translate(94 244)">
@@ -91,6 +131,35 @@ export const THUMBS: Record<string, ReactNode> = {
       <rect x="112" y="8" width="256" height="50" rx="7" fill={KAALI} stroke={DUDHI} strokeWidth="3.400" /><Ink x={240} y={45} size={33} fill={PEELI} dev>दूल्हा स्टोर</Ink>
       <Heads list={[[46, 236, 1.3, "bun"], [172, 242, 1.34], [306, 242, 1.34, "bun"], [440, 238, 1.3]]} />
       <Me x={414} y={128} to="M448 134Q452 150 428 156M438 146L426 157L441 165" size={28} />
+    </g>
+  ),
+  festival: (
+    <g><Bg c={PEELI} /><Rings x={240} y={150} c={[PEELI, "#dd9a28"]} /><Foot y={244} />
+      <g transform="translate(240 135) rotate(-3)"><rect x="-80" y="-129" width="160" height="258" rx="20" fill={KAALI} /><clipPath id="greeting"><rect x="-71" y="-115" width="142" height="230" rx="9" /></clipPath>
+        <g clipPath="url(#greeting)"><rect x="-71" y="-115" width="142" height="230" fill="#fff3d6" /><Band d="M0 62v.01" w={250} c={["#fff3d6", "#f6cf86"]} s={26} /><Band d="M0 62v.01" w={88} c={[GERU, PEELI]} s={11} /><path d="M-71 66Q-30 52 0 66T71 62V115H-71Z" fill={HARA} stroke={KAALI} strokeWidth="2.600" />
+          <Marigolds from={[-72, -106]} to={[72, -106]} sag={15} n={13} />
+          <g stroke="#fff3d6" strokeWidth="7" strokeLinejoin="round" style={{ paintOrder: "stroke" }}><text y="-50" textAnchor="middle" fontSize="30" fontWeight="800" fontFamily="var(--f-anek-dev)" fill={GERU}>मामा दिवस</text><text y="-26" textAnchor="middle" fontSize="19" fontWeight="700" fontFamily="var(--f-anek-dev)" fill={KAALI}>की हार्दिक</text><text y="-4" textAnchor="middle" fontSize="19" fontWeight="700" fontFamily="var(--f-anek-dev)" fill={KAALI}>शुभकामनाएँ</text></g>
+          {[-36, 36].map((x) => <g key={x} transform={`translate(${x} 92)`} stroke={KAALI} strokeWidth="2.200" strokeLinejoin="round"><path d="M-17 -2H17Q14 12 0 12T-17 -2Z" fill={GERU} /><path d="M0 -3Q-7 -11 0 -22Q7 -11 0 -3Z" fill={PEELI} /></g>)}</g></g>
+      <P x={82} y={258} s={1.66} fit="kurta" tache garland top={[DUDHI, KAALI]} arms="hold" mood="laugh" look={[2, 0]} skin={1}><g transform="translate(0 -50)" stroke={KAALI} strokeWidth="2"><ellipse rx="24" ry="6" fill="#aab2bd" />{[[-12, -6], [0, -7], [12, -6], [-6, -15], [6, -15], [0, -23]].map(([a, b]) => <circle key={`${a}${b}`} cx={a} cy={b} r="6.200" fill={PEELI} />)}</g></P>
+      <P x={394} y={258} s={1.66} {...YOU} mood="smile" look={[-2, 0]}><g fill="none" strokeLinecap="round" strokeLinejoin="round"><path d="M18 -69L29 -57L9 -76" stroke={KAALI} strokeWidth="11.400" /><path d="M18 -69L29 -57L9 -76" stroke="#a15a34" strokeWidth="7.600" /><path d="M7 -78L3 -89" stroke={KAALI} strokeWidth="7" /><path d="M7 -78L3 -89" stroke="#a15a34" strokeWidth="4" /></g></P>
+      <g transform="translate(152 44) rotate(-12)"><Star x={0} y={0} r={43} fill={GERU} /><Ink x={0} y={7} size={17} fill="#fff">NAYA</Ink></g>
+      <Me x={404} y={52} to="M412 60Q408 68 400 74M412 72L399 75L399 62" size={30} />
+    </g>
+  ),
+  "dhoni-contest": (
+    <g><Bg c={NEEL} /><Rings x={240} y={20} c={[NEEL, "#33456b"]} s={24} />
+      {[34, 446].map((x) => <g key={x}><path d={`M${x} 40V190`} stroke={KAALI} strokeWidth="8" /><rect x={x - 26} y="16" width="52" height="30" rx="3" fill={KAALI} />{[0, 1, 2, 3, 4, 5].map((i) => <circle key={i} cx={x - 16 + (i % 3) * 16} cy={24 + Math.floor(i / 3) * 14} r="5" fill="#fff" />)}</g>)}
+      <path d="M0 176Q240 158 480 176V270H0Z" fill={HARA} stroke={KAALI} strokeWidth="3" /><path d="M0 214Q240 198 480 214M0 244Q240 230 480 244" stroke="#4c6b39" strokeWidth="6" fill="none" />
+      <g transform="translate(240 38) rotate(-1.500)"><rect x="-146" y="-30" width="292" height="60" fill="#fff" stroke={KAALI} strokeWidth="3" /><Ink x={0} y={-4} size={23}>DHONI JAISE DIKHTE HO?</Ink><Ink x={0} y={19} size={17} fill={GERU}>Sunday, 7:07 pm. Inaam ₹777</Ink></g>
+      {([
+        { x: 50, y: 256, s: 1.26, hair: "long", dye: "#8a4a22", mood: "laugh" },
+        { x: 124, y: 260, s: 1.3, hair: "short", mood: "smile", skin: 1 },
+        { x: 200, y: 263, s: 1.32, hair: "shaved", mood: "laugh", skin: 2 },
+        { x: 350, y: 260, s: 1.3, flip: true, hair: "short", beard: "#d8cfc2", mood: "flat", skin: 1 },
+      ] as Look[]).map((d) => <P key={d.x} {...d} top={[PEELI, "#f3c566"]} low={NEEL} arms="strike"><g transform="translate(33 -104) rotate(30)"><path d="M0 8V-12" stroke={KAALI} strokeWidth="6.500" strokeLinecap="round" /><path d="M-6 -11H6L7 -46Q0 -51 -7 -46Z" fill="#e2c08a" stroke={KAALI} strokeWidth="2.400" strokeLinejoin="round" /></g><g transform={d.flip ? "scale(-1 1)" : undefined}><Ink x={0} y={-47} size={22}>7</Ink></g></P>)}
+      <P x={270} y={265} s={1.34} kid hair="long" dye="#8a4a22" top={[PEELI, "#f3c566"]} low={NEEL} arms="up" mood="laugh"><Ink x={0} y={-47} size={22}>7</Ink></P>
+      <P x={432} y={263} s={1.38} {...YOU} arms="hold" mood="open" look={[-2, 0]}><g transform="translate(0 -52) rotate(-6)"><rect x="-15" y="-15" width="30" height="34" rx="2" fill="#fff" stroke={KAALI} strokeWidth="2.400" /><path d="M-8 -5H8M-8 2H8M-8 9H3" stroke={KAALI} strokeWidth="2" /></g></P>
+      <Me x={384} y={92} to="M424 90Q434 92 434 102M424 97L435 105L444 95" size={27} />
     </g>
   ),
   wedding: (

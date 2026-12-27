@@ -1,7 +1,7 @@
-/* The ideas on /ideas: twelve with a thumbnail and a hook, best first, and everything else from the film as a list.
+/* The ideas on /ideas: the big ones with a thumbnail and a hook, best first, and everything else as a list.
    Costs are rough guesses in rupees. Numbers inside a hook are examples until the day of the shoot. */
 import { IDEAS } from "./ideas";
-import { KINDS, type Kind, MORE } from "./more-ideas";
+import { KINDS, type Kind, MORE, type Small } from "./more-ideas";
 
 /** what the camera sees, what Rajeev says, or what somebody else says */
 export type Cue = ["see" | "you", string] | ["them", who: string, line: string];
@@ -16,6 +16,38 @@ export type Feature = {
 };
 
 export const FEATURED: Feature[] = [
+  {
+    id: "egg",
+    title: "I Left a 10-Foot Egg in Ranchi and Told Nobody",
+    what: "At 3 am you leave a ten-foot egg in an empty ground, hide your cameras and wait. At sunrise a morning walker finds it. Then the crowd comes, then the reporters, then a very serious team in white coats from the “Anda Research Institute”, who measure it, knock on it and argue. Every day there’s a new crack. On Sunday it hatches in front of the whole city, and out come street puppies that need a home.",
+    hook: [
+      ["see", "3 am. Torches. Six people carry something huge across an empty ground."],
+      ["you", "Hum yahan dus foot ka anda chhod kar ja rahe hain."],
+      ["see", "Sunrise, hidden camera. An old man on his walk stops. Then he runs back."],
+      ["you", "Kisi ko nahi pata ye kahan se aaya."],
+      ["see", "A crowd. News mics. Men in white coats with a magnifying glass."],
+      ["you", "Aur Sunday ko… ye phootega."],
+    ],
+    why: "The city, the reporters and local creators make it famous for you. Your video only has to tell them who did it.",
+    cost: 30000,
+    needs: "Seven days, the ground owner’s yes, a dated letter to the police, and a vet for the puppies. If anyone starts praying to the egg, you tell the truth that same day.",
+  },
+  {
+    id: "alien",
+    title: "I Lived as an Alien in Ranchi",
+    what: "You wear a full alien costume and live a normal week in the city. You take autos, bargain for sabzi, stand in the golgappa line and go door to door looking for a room. Local creators chase you for an interview, and everyone gets the same answer: “Kiraya zyada hai.” On the last day you take off the mask and read out the score: who shut the door, and who gave you food.",
+    hook: [
+      ["see", "An auto stops. Something green with two antennas climbs in."],
+      ["them", "Driver", "Kahan jaana hai?"],
+      ["them", "Alien", "Kamra dhoondhna hai."],
+      ["see", "A landlord opens his door. He looks at the antennas. He thinks."],
+      ["them", "Landlord", "Bachelor ho?"],
+      ["you", "Main saat din Ranchi mein alien bankar raha. Sabse mushkil kaam? Kamra milna."],
+    ],
+    why: "It’s funny in every single scene, and at the end the city finds out how it treats an outsider.",
+    cost: 15000,
+    needs: "Seven days, only in daylight, with two friends always close by.",
+  },
   {
     id: "relatives",
     title: "I Sent 50 Fake Relatives to an Old-Age Home",
@@ -62,6 +94,38 @@ export const FEATURED: Feature[] = [
     why: "It’s a comedy that says more about dowry than any speech.",
     cost: 8000,
     needs: "One day and one rented shop.",
+  },
+  {
+    id: "festival",
+    title: "I Created a New Festival and People Really Celebrated It",
+    what: "On Tuesday you invent Mama Diwas, a day for everybody’s mama. You make one WhatsApp greeting with marigolds and a sunrise, and send it to ten people. Nobody checks a festival greeting. Sweet shops put out Mama Laddu and strangers start wishing each other. It ends when your own mama sends it to you. Then you confess, and ask: if this was fake, what else on WhatsApp is?",
+    hook: [
+      ["see", "Your phone buzzes. Marigolds, a sunrise, folded hands."],
+      ["you", "Mere mama ne mujhe Mama Diwas ki badhai bheji hai."],
+      ["see", "Sweet shops, banners, uncles in garlands."],
+      ["you", "Poora sheher mana raha hai. Bas ek chhoti si problem hai."],
+      ["see", "Rewind. You, a laptop, a cup of chai."],
+      ["you", "Ye tyohaar maine Tuesday ko banaya tha."],
+    ],
+    why: "It costs almost nothing, and everybody in India has a mama and a family WhatsApp group.",
+    cost: 5000,
+    needs: "Ten days. Nothing religious, and you tell the truth the same evening.",
+  },
+  {
+    id: "dhoni-contest",
+    title: "I Held a Dhoni Lookalike Contest in Dhoni’s City",
+    what: "Ten cheap paper posters go up in Ranchi: “Dhoni jaise dikhte ho? Sunday, 7:07 pm. Inaam ₹777.” Fans share them, news channels call, and the whole country asks one thing: will the real one come? Dhonis of every age turn up, long hair to grey beard. At 7:07 they all hit the helicopter shot together, so it ends well even if he never comes.",
+    hook: [
+      ["see", "A cheap paper poster on the wall of a tea stall."],
+      ["you", "Humne Ranchi mein bas das poster lagaye the."],
+      ["see", "A ground full of people. Long-hair Dhoni. Bald Dhoni. A seven-year-old Dhoni."],
+      ["you", "Aur itne saare Dhoni aa gaye."],
+      ["see", "Everybody keeps looking at the gate."],
+      ["you", "Par sabko intezaar sirf ek ka hai."],
+    ],
+    why: "Only your city can do this. In New York, one flyer did it for Timothée Chalamet, and the real one walked in.",
+    cost: 20000,
+    needs: "Ten days, a ground with permission, and no promise that he’s coming.",
   },
   {
     id: "wedding",
@@ -213,12 +277,17 @@ const UP = ["m-relatives", "m-box", "m-groom-shop", "m-premiere", "m-33", "m-bli
 /** the six storyboards of the film, sorted into the same four kinds as the almirah */
 const SIX: Record<string, Kind> = { "not-police": "prank", jamtara: "prank", "chief-guest": "prank", "bus-stop": "sarkari", "sarkari-office": "sarkari", dhoni: "test" };
 
+/** thought of after the film */
+const LATER: Small[] = [
+  { id: "l-missing", kind: "test", cost: 4000, title: "My Missing Posters Were Everywhere. I Stood Right Next to Them.", what: "LAPATA posters with your face go up on one street. Reward: one samosa. An hour later you come back and stand right under them. How long before anyone looks up? Then the second row goes up: children who are really missing, with the number to call. How many people look at those?" },
+];
+
 let n = FEATURED.length;
 export const REST = (Object.keys(KINDS) as Kind[]).map((kind) => ({
   kind,
   name: KINDS[kind].name,
   ideas: [
     ...IDEAS.filter((i) => SIX[i.slug] === kind).map((i) => ({ title: i.title, what: i.line, cost: i.cost })),
-    ...MORE.filter((m) => m.kind === kind && !UP.includes(m.id)).map((m) => ({ title: m.title, what: m.what, cost: m.cost })),
+    ...[...LATER, ...MORE].filter((m) => m.kind === kind && !UP.includes(m.id)).map((m) => ({ title: m.title, what: m.what, cost: m.cost })),
   ].map((i) => ({ ...i, no: ++n })),
 }));
