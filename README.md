@@ -49,6 +49,8 @@ It asks you to log in the first time. Say yes to the defaults. Or push this fold
 | What the narrator says, and the captions | `src/content/script.ts` |
 | The six storyboards | `src/content/ideas.ts` |
 | The 34 ideas in the almirah | `src/content/more-ideas.ts` |
+| The 12 big ideas and their hooks on `/ideas` | `src/content/showcase.ts` |
+| Their thumbnails | `src/app/ideas/thumbs.tsx` |
 | Email, phone, Instagram, YouTube | `src/content/contact.ts` |
 | Which second a clip starts and stops | `src/content/clips.ts` |
 | The handwritten notes that show when the film is paused | the `PauseNote` lines in `src/film/scenes/` |
